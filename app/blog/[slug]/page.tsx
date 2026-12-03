@@ -10,7 +10,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const post = getPost(params.slug)
-  return { title: post ? `${post.title} | Atishay Jain` : "Writing | Atishay Jain" }
+  return { title: post?.title ?? "Writing", description: post?.excerpt }
 }
 
 export default function PostRoute({ params }: { params: { slug: string } }) {
@@ -21,7 +21,7 @@ export default function PostRoute({ params }: { params: { slug: string } }) {
     <div className="relative min-h-screen">
       <Background />
       <Navbar />
-      <main className="mx-auto max-w-[600px] px-5 pb-28 pt-8">
+      <main className={`mx-auto px-5 pb-28 pt-8 ${post.markdownFile ? "max-w-[700px]" : "max-w-[600px]"}`}>
         <BlogPost post={post} />
       </main>
     </div>

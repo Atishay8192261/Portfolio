@@ -1,0 +1,25 @@
+{
+  "cache_files": 13,
+  "cache_bytes": 381776328,
+  "ssd_first": {
+    "ttft_ms": 368.1899169459939,
+    "prompt_tokens": 3409,
+    "cached_tokens": 3328,
+    "text": "memory chips and other parts. A circuit",
+    "disk_bytes_during_request": 381681664
+  },
+  "file_cache_repeat": {
+    "ttft_ms": 345.15558392740786,
+    "prompt_tokens": 3409,
+    "cached_tokens": 3328,
+    "text": "memory chips and other parts. A circuit",
+    "disk_bytes_during_request": 0
+  },
+  "recompute": {
+    "ttft_ms": 987.7194580622017,
+    "prompt_tokens": 3409,
+    "cached_tokens": 0,
+    "text": "memory chips and other parts. A circuit",
+    "disk_bytes_during_request": 0
+  }
+}

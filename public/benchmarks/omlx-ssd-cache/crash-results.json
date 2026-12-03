@@ -1,0 +1,36 @@
+{
+  "model": "Qwen3-0.6B-4bit",
+  "process_exit": 87,
+  "partial_block_bytes": 7212,
+  "unchanged_published_blocks": 13,
+  "fragment_retained_after_immediate_restart": true,
+  "fragment_removed_after_aging_and_restart": true,
+  "control": {
+    "saved": {
+      "ttft_ms": 2720.205374993384,
+      "prompt_tokens": 3409,
+      "cached_tokens": 0,
+      "text": "memory chips and other parts. A circuit"
+    },
+    "interrupted": {
+      "ttft_ms": 645.4842078965157,
+      "prompt_tokens": 2721,
+      "cached_tokens": 0,
+      "text": "Every storage system must handle sudden interruptions."
+    }
+  },
+  "recovered": {
+    "saved": {
+      "ttft_ms": 1689.5651670638472,
+      "prompt_tokens": 3409,
+      "cached_tokens": 3328,
+      "text": "memory chips and other parts. A circuit"
+    },
+    "interrupted": {
+      "ttft_ms": 655.8552500791848,
+      "prompt_tokens": 2721,
+      "cached_tokens": 0,
+      "text": "Every storage system must handle sudden interruptions."
+    }
+  }
+}

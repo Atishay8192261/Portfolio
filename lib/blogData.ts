@@ -3,13 +3,31 @@ export interface Post {
   title: string
   date: string
   excerpt: string
-  paragraphs: string[]
+  paragraphs?: string[]
+  markdownFile?: string
+  source?: { label: string; url: string }
   highlight?: string
   image?: string
   imageCaption?: string
 }
 
 export const posts: Post[] = [
+  {
+    slug: "omlx-ocr-token-limit",
+    title: "A Default Is a Promise",
+    date: "December 2026",
+    excerpt: "One model, two token limits, and the client config that exposed the mismatch.",
+    markdownFile: "omlx-ocr-token-limit.md",
+    source: { label: "GitHub fix #5870", url: "https://github.com/jundot/omlx/pull/5870" },
+  },
+  {
+    slug: "omlx-ssd-cache-race",
+    title: "When the Last Write Isn’t the Latest",
+    date: "December 2026",
+    excerpt: "How an older write could replace a newer SSD cache block, and the check that stopped it.",
+    markdownFile: "omlx-ssd-cache-race.md",
+    source: { label: "GitHub fix #5588", url: "https://github.com/jundot/omlx/pull/5588" },
+  },
   {
     slug: "optimize-for-curiosity",
     title: "Optimize for Curiosity",

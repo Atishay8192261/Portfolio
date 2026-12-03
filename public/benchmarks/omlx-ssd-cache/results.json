@@ -1,0 +1,67 @@
+{
+  "model": "Qwen3-0.6B-4bit",
+  "disk_cache_bytes": 381776328,
+  "disk_cache_files": 13,
+  "trials": [
+    {
+      "miss": {
+        "ttft_ms": 861.1879171803594,
+        "prompt_tokens": 3409,
+        "cached_tokens": 0,
+        "text": "memory chips and other parts. A circuit"
+      },
+      "restore": {
+        "ttft_ms": 349.2581669706851,
+        "prompt_tokens": 3409,
+        "cached_tokens": 3328,
+        "text": "memory chips and other parts. A circuit"
+      }
+    },
+    {
+      "restore": {
+        "ttft_ms": 273.5812079627067,
+        "prompt_tokens": 3409,
+        "cached_tokens": 3328,
+        "text": "memory chips and other parts. A circuit"
+      },
+      "miss": {
+        "ttft_ms": 936.2121250014752,
+        "prompt_tokens": 3409,
+        "cached_tokens": 0,
+        "text": "memory chips and other parts. A circuit"
+      }
+    },
+    {
+      "miss": {
+        "ttft_ms": 932.9530838876963,
+        "prompt_tokens": 3409,
+        "cached_tokens": 0,
+        "text": "memory chips and other parts. A circuit"
+      },
+      "restore": {
+        "ttft_ms": 399.45516688749194,
+        "prompt_tokens": 3409,
+        "cached_tokens": 3328,
+        "text": "memory chips and other parts. A circuit"
+      }
+    },
+    {
+      "restore": {
+        "ttft_ms": 369.20916684903204,
+        "prompt_tokens": 3409,
+        "cached_tokens": 3328,
+        "text": "memory chips and other parts. A circuit"
+      },
+      "miss": {
+        "ttft_ms": 851.2424582149833,
+        "prompt_tokens": 3409,
+        "cached_tokens": 0,
+        "text": "memory chips and other parts. A circuit"
+      }
+    }
+  ],
+  "medians_ms": {
+    "miss": 897.0705005340278,
+    "restore": 359.2336669098586
+  }
+}
