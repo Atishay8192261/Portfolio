@@ -64,15 +64,15 @@ export function Hero({ align = "left" }: { align?: "center" | "left" }) {
       {/* Intro — full column width, aligned with the Experience section */}
       <div className="mt-6 space-y-4 text-[15px] font-medium leading-relaxed text-foreground/80">
         <p>
-          Hey, I&apos;m <B>Atishay Jain</B> (people also call me atie). I&apos;m currently an SSD
-          Firmware Intern at <B>Micron</B>, working on simulation and analysis deep in the storage
-          stack. Before that I shipped distributed systems at <B>Veena Agencies</B> and ran dense,
-          reproducible genomic machine-learning research at <B>SJSU</B>. These days I&apos;m also
-          studying computer science at <B>SCU</B>.
+          Hey, I&apos;m <B>Atishay Jain</B> (people also call me atie). I study computer science
+          at <B>SCU</B> and build software from scratch. Lately that&apos;s taken me into AI
+          agents, local model performance, and open source. I previously interned at <B>Micron</B>,
+          where I worked on SSD simulation and storage analysis. I&apos;ve also shipped distributed
+          systems at <B>Veena Agencies</B> and worked on reproducible genomic machine-learning
+          research at <B>SJSU</B>.
         </p>
         <p>
-          Outside of work, I&apos;m usually tinkering with agentic side-projects, frolicking with
-          whatever model just shipped, and chasing the thrill of taking an idea from zero to one,
+          Outside of work, I&apos;m usually trying whatever model just shipped and chasing the thrill of taking an idea from zero to one,
           often over way too much coffee. I care a little too much about craft, taste, and building
           things that actually compound, so when I&apos;m not heads-down you&apos;ll probably find me
           exploring the city or falling down some rabbit hole.

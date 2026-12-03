@@ -6,9 +6,9 @@ import { projects } from "@/lib/projectsData"
  */
 export const profile = {
   identity:
-    "Atishay Jain is a software engineer based in the Bay Area. He is currently an SSD Firmware Intern at Micron (2026), working on simulation and analysis deep in the storage stack (specifics under NDA) — not writing firmware directly. He cares about low-level systems, performance, AI, and shipping things that compound.",
+    "Atishay Jain is a software engineer based in the Bay Area. He builds software and AI agents from scratch, benchmarks local models on Apple Silicon, and contributes to open source, including oMLX. He was an SSD Firmware Intern at Micron in summer 2026, where he worked on simulation and analysis in the storage stack.",
   experience: [
-    "Micron Technology — SSD Firmware Intern (2026, current): working on simulation and analysis deep in the SSD/storage stack (specifics under NDA); not writing firmware directly.",
+    "Micron Technology — SSD Firmware Intern (Summer 2026): worked on simulation and analysis in the SSD storage stack. Project details are under NDA.",
     "Veena Agencies — Software Engineering Intern (Jan–May 2025): built distributed inventory microservices in Java / Spring Boot handling ~500K daily requests with p99 ~80ms; thread-safe Kafka event pipelines; OAuth2-secured REST & gRPC endpoints; Docker/Kubernetes (EKS); CI/CD via GitHub Actions & Terraform; ~85% test coverage.",
     "San José State University — Research Assistant, Genomic Classification (2024): scaled ULMFiT / AWD-LSTM models to 100GB+ genomic data for open-label classification and reproducibility benchmarks using PyTorch, Fastai, and Biopython.",
     "San José State University — Teaching Assistant, CS-46B Advanced Java (2023–24): led 13+ weekly labs and mentored 45+ students in OOP and Java.",

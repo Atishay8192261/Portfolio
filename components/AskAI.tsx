@@ -10,7 +10,7 @@ interface Exchange {
 
 // Easter egg: a few shell-ish commands answered locally, terminal-style.
 const COMMANDS: Record<string, string> = {
-  whoami: "atishay — ssd firmware intern @ micron, coffee-driven. (try a real question above ☕)",
+  whoami: "atishay — building software and AI agents, previously at micron. (try a real question above ☕)",
   ls: "nandsight  med-bot  top-drl-gpu-scheduler  sevridy  ai-product-review",
   "ls projects": "nandsight  med-bot  top-drl-gpu-scheduler  sevridy  ai-product-review",
   help: 'i know Atishay\'s work — try "what did he build at Veena?". for fun: whoami, ls, sudo, resume, clear.',

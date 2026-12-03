@@ -2,7 +2,7 @@
 
 My personal site — [atie.dev](https://www.atie.dev). A deliberately minimal, text-first portfolio with a small AI agent that answers questions about my work.
 
-I'm Atishay Jain (people also call me **atie**) — an SSD Firmware Intern at Micron working on simulation and analysis, and a CS grad student at Santa Clara University.
+I'm Atishay Jain (people also call me **atie**), a CS grad student at Santa Clara University. I build software and AI agents from scratch, experiment with local models, and contribute to open source. I previously worked on SSD simulation and storage analysis as an intern at Micron.
 
 ## Highlights
 

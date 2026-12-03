@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Atishay Jain",
   },
   description:
-    "Atishay Jain (atie) is a software engineer and SSD Firmware Intern at Micron, working on simulation and analysis in the storage stack. CS grad student at Santa Clara University, BS in CS from San Jose State. Based in the Bay Area.",
+    "Atishay Jain (atie) is a Bay Area software engineer and CS grad student at Santa Clara University. He builds software and AI agents, contributes to open source, and previously interned in SSD firmware at Micron.",
   keywords: [
     "Atishay Jain",
     "Atishay Jain portfolio",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Atishay Jain — Software Engineer",
     description:
-      "Software engineer and SSD Firmware Intern at Micron. CS grad student at Santa Clara University. Based in the Bay Area.",
+      "Bay Area software engineer building software and AI agents. CS grad student at Santa Clara University and former Micron SSD firmware intern.",
     type: "profile",
     url: "https://www.atie.dev",
     siteName: "Atishay Jain",
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Atishay Jain — Software Engineer",
     description:
-      "Software engineer and SSD Firmware Intern at Micron. CS grad student at Santa Clara University.",
+      "Software engineer building software and AI agents. CS grad student at Santa Clara University and former Micron SSD firmware intern.",
     images: ["https://www.atie.dev/profile.jpg"],
   },
   alternates: {
@@ -95,12 +95,7 @@ export default function RootLayout({
       "https://linkedin.com/in/atishayjain19",
       "https://medium.com/@atishayjain8192261",
     ],
-    jobTitle: "SSD Firmware Intern",
-    worksFor: {
-      "@type": "Organization",
-      name: "Micron Technology",
-      sameAs: "https://www.micron.com",
-    },
+    jobTitle: "Software Engineer",
     homeLocation: {
       "@type": "Place",
       name: "San Francisco Bay Area, California",
