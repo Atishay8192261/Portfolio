@@ -10,7 +10,7 @@ export function Projects() {
           <Row
             key={p.id}
             title={p.title.split(/\s[–—]\s/)[0].trim()}
-            meta={p.startDate.slice(0, 4)}
+            meta={p.current ? "Current" : p.startDate.slice(0, 4)}
             href={p.liveUrl || p.githubUrl}
           />
         ))}

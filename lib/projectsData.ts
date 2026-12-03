@@ -8,6 +8,7 @@ export interface Project {
   githubUrl?: string
   liveUrl?: string
   featured: boolean
+  current?: boolean
   category: "web" | "mobile" | "ai/ml" | "research" | "open-source"
   status: "completed" | "in-progress" | "planned"
   startDate: string
@@ -16,6 +17,52 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "enzo",
+    title: "Enzo",
+    description: "A local-first personal AI agent for the terminal and browser.",
+    longDescription:
+      "Enzo runs on your computer and works with model providers you connect. It keeps conversation state locally and can work with files, the web, and GitHub, asking for approval before irreversible actions.",
+    image: "",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
+    githubUrl: "https://github.com/Atishay8192261/Enzo",
+    featured: true,
+    current: true,
+    category: "ai/ml",
+    status: "in-progress",
+    startDate: "2026-11",
+    highlights: [],
+  },
+  {
+    id: "mlx-checkpoint-audit",
+    title: "MLX Checkpoint Audit",
+    description: "An Apple Silicon benchmark for training memory, step time, and gradient correctness.",
+    longDescription:
+      "Measures activation checkpointing during Qwen3 LoRA training and checks that gradients and weight updates match the baseline on Apple Silicon.",
+    image: "",
+    technologies: ["MLX", "Python", "LoRA", "Apple Silicon"],
+    githubUrl: "https://github.com/Atishay8192261/mlx-checkpoint-audit",
+    featured: true,
+    category: "research",
+    status: "completed",
+    startDate: "2026-12",
+    highlights: [],
+  },
+  {
+    id: "logfold",
+    title: "logfold",
+    description: "A local-first tool for comparing incident logs and finding recurring failures.",
+    longDescription:
+      "Compares incident logs in Go and WebAssembly. It streams gzip and JSON Lines files, groups recurring failures by fingerprint, and exports evidence.",
+    image: "",
+    technologies: ["Go", "WebAssembly", "JSON Lines"],
+    githubUrl: "https://github.com/Atishay8192261/logfold",
+    featured: true,
+    category: "open-source",
+    status: "completed",
+    startDate: "2026-09",
+    highlights: [],
+  },
   {
     id: "nandsight",
     title: "NANDSight",
@@ -62,23 +109,6 @@ export const projects: Project[] = [
     category: "research",
     status: "completed",
     startDate: "2026-05",
-    highlights: [],
-  },
-  {
-    id: "sevridy",
-    title: "SevRidy",
-    description: "A unified B2B/B2C service-procurement platform with responsive, accessible UX.",
-    longDescription:
-      "A comprehensive service platform for B2B and B2C markets featuring AI-powered service discovery, Elastic Search, and a responsive, accessible UI.",
-    image: "",
-    technologies: ["Next.js", "Tailwind CSS", "Framer Motion", "MongoDB", "Elastic Search", "TypeScript"],
-    githubUrl: "https://github.com/Atishay8192261/SevRidy",
-    liveUrl: "https://sevridy.vercel.app/",
-    featured: true,
-    category: "web",
-    status: "completed",
-    startDate: "2025-01",
-    endDate: "2025-03",
     highlights: [],
   },
   {

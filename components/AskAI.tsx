@@ -2,17 +2,20 @@
 
 import { useState, useRef, useEffect, type FormEvent } from "react"
 import { SectionLabel } from "@/components/SectionLabel"
+import { projects } from "@/lib/projectsData"
 
 interface Exchange {
   q: string
   a: string
 }
 
+const projectNames = projects.map((project) => project.id).join("  ")
+
 // Easter egg: a few shell-ish commands answered locally, terminal-style.
 const COMMANDS: Record<string, string> = {
   whoami: "atishay — building software and AI agents, previously at micron. (try a real question above ☕)",
-  ls: "nandsight  med-bot  top-drl-gpu-scheduler  sevridy  ai-product-review",
-  "ls projects": "nandsight  med-bot  top-drl-gpu-scheduler  sevridy  ai-product-review",
+  ls: projectNames,
+  "ls projects": projectNames,
   help: 'i know Atishay\'s work — try "what did he build at Veena?". for fun: whoami, ls, sudo, resume, clear.',
   pwd: "/atie.dev/you-are-here",
   resume: "→ overleaf.com/read/psjcgjsythmg  (also 'résumé ↗' up in the nav)",
