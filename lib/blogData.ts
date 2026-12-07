@@ -13,6 +13,14 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "pytorch-mps-memory-cap",
+    title: "The 16 MiB Tensor That Reserved 1 GiB",
+    date: "December 2026",
+    excerpt: "What PyTorch’s Apple GPU allocator charged to a memory cap, and what Metal actually reserved.",
+    markdownFile: "pytorch-mps-memory-cap.md",
+    source: { label: "PyTorch issue #205359", url: "https://github.com/pytorch/pytorch/issues/205359" },
+  },
+  {
     slug: "omlx-ocr-token-limit",
     title: "A Default Is a Promise",
     date: "December 2026",

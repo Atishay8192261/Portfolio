@@ -6,6 +6,8 @@ const diagramHeights = new Map([
   ["/diagrams/omlx/timing.png", { desktop: 257, mobile: 243 }],
   ["/diagrams/omlx/routes.png", { desktop: 298, mobile: 259 }],
   ["/diagrams/omlx/order.png", { desktop: 342, mobile: 326 }],
+  ["/diagrams/pytorch-mps/reservation.png", { desktop: 284, mobile: 345 }],
+  ["/diagrams/pytorch-mps/allocator-path.png", { desktop: 241, mobile: 369 }],
 ])
 
 const components: Components = {

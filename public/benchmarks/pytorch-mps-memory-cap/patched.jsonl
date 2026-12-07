@@ -1,0 +1,12 @@
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "capped", "headroom_bytes": 67108864, "request_bytes": 16777216, "driver_growth_bytes": 16777216, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "capped", "headroom_bytes": 67108864, "request_bytes": 16777216, "driver_growth_bytes": 16777216, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "capped", "headroom_bytes": 67108864, "request_bytes": 16777216, "driver_growth_bytes": 16777216, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "reuse", "headroom_bytes": 8388608, "request_bytes": 16777216, "driver_growth_bytes": 0, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "reuse", "headroom_bytes": 8388608, "request_bytes": 16777216, "driver_growth_bytes": 0, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "reuse", "headroom_bytes": 8388608, "request_bytes": 16777216, "driver_growth_bytes": 0, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "too_small", "headroom_bytes": 8388608, "request_bytes": 16777216, "driver_growth_bytes": 0, "result": "oom"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "too_small", "headroom_bytes": 8388608, "request_bytes": 16777216, "driver_growth_bytes": 0, "result": "oom"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "too_small", "headroom_bytes": 8388608, "request_bytes": 16777216, "driver_growth_bytes": 0, "result": "oom"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "default", "headroom_bytes": null, "request_bytes": 16777216, "driver_growth_bytes": 1073741824, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "default", "headroom_bytes": null, "request_bytes": 16777216, "driver_growth_bytes": 1073741824, "result": "ok"}
+{"architecture": "arm64", "torch_commit": "232e0ab64fb172ac30687d9bc6f2c1b655fa54f0", "scenario": "default", "headroom_bytes": null, "request_bytes": 16777216, "driver_growth_bytes": 1073741824, "result": "ok"}

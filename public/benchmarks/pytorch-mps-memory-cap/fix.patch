@@ -1,0 +1,88 @@
+diff --git a/aten/src/ATen/mps/MPSAllocator.h b/aten/src/ATen/mps/MPSAllocator.h
+index 5eb9787..1045880 100644
+--- a/aten/src/ATen/mps/MPSAllocator.h
++++ b/aten/src/ATen/mps/MPSAllocator.h
+@@ -190,7 +190,7 @@ struct HeapBlock {
+     return options;
+   }
+
+-  static HeapBlock* createHeapBlock(AllocParams& params, id<MTLDevice> device, uint32_t usage) {
++  static HeapBlock* createHeapBlock(AllocParams& params, id<MTLDevice> device, uint32_t usage, size_t heap_budget) {
+     HeapBlock* heapBlock = nullptr;
+     const size_t size = params.size();
+     MTLHeapDescriptor* d = [MTLHeapDescriptor new];
+@@ -209,6 +209,10 @@ struct HeapBlock {
+           d.size = kRoundLarge * ((size + kRoundLarge - 1) / kRoundLarge);
+           break;
+       }
++      if (d.size > heap_budget) {
++        // The request already includes Metal's size and alignment requirements.
++        d.size = size;
++      }
+       d.storageMode = (usage & UsageFlags::SHARED) ? MTLStorageModeShared : MTLStorageModePrivate;
+       d.cpuCacheMode = MTLCPUCacheModeDefaultCache;
+       // this automatically handles Metal buffer access synchronizations at the
+diff --git a/aten/src/ATen/mps/MPSAllocator.mm b/aten/src/ATen/mps/MPSAllocator.mm
+index 8fac04f..f9c9c97 100644
+--- a/aten/src/ATen/mps/MPSAllocator.mm
++++ b/aten/src/ATen/mps/MPSAllocator.mm
+@@ -201,8 +201,8 @@ void MPSHeapAllocatorImpl::setLowWatermarkRatio(double ratio) {
+ }
+
+ bool MPSHeapAllocatorImpl::get_free_buffer(AllocParams& params) {
+-  // this helps to monitor "implicit" allocations from MPS backend and to prevent OOM and system failure.
+-  if (m_high_watermark_ratio > 0.0 && current_allocated_size() + params.size() > m_max_total_allowed_size) {
++  // Placing a buffer in an existing heap does not reserve more device memory.
++  if (m_high_watermark_ratio > 0.0 && current_allocated_size() > m_max_total_allowed_size) {
+     return false;
+   }
+   BufferPool& pool = *params.pool;
+@@ -403,12 +403,12 @@ bool MPSHeapAllocatorImpl::coalesce_free_blocks(AllocParams& params) {
+ }
+
+ bool MPSHeapAllocatorImpl::alloc_heap(AllocParams& params) {
+-  if (m_max_total_allowed_size != std::numeric_limits<size_t>::max() &&
+-      current_allocated_size() + params.size() > m_max_total_allowed_size) {
++  const size_t heap_budget = m_max_total_allowed_size - std::min(m_max_total_allowed_size, current_allocated_size());
++  if (params.size() > heap_budget) {
+     return false;
+   }
+   BufferPool& pool = *params.pool;
+-  HeapBlock* heap = HeapBlock::createHeapBlock(params, pool.device, pool.usage);
++  HeapBlock* heap = HeapBlock::createHeapBlock(params, pool.device, pool.usage, heap_budget);
+   if (!heap) {
+     return false; // this will cause releasing pool buffers to free up memory
+   }
+diff --git a/test/test_mps.py b/test/test_mps.py
+index 8e5089b..af741a6 100644
+--- a/test/test_mps.py
++++ b/test/test_mps.py
+@@ -9171,6 +9171,28 @@ class TestMPS(TestCaseMPS):
+         print(f"Recommended Max Memory : {max_memory / 1024 ** 3} GB")
+         self.assertGreater(max_memory, 0)
+
++    @parametrize("reuse_heap", [False, True])
++    def test_mps_allocator_respects_memory_fraction(self, reuse_heap):
++        code = f"""
++import torch
++
++mib = 1024 * 1024
++if {reuse_heap!r}:
++    anchor = torch.empty(16 * mib, dtype=torch.uint8, device="mps")
++    headroom = 8 * mib
++else:
++    headroom = 64 * mib
++budget = torch.mps.driver_allocated_memory() + headroom
++torch.mps.set_per_process_memory_fraction(budget / torch.mps.recommended_max_memory())
++tensor = torch.empty(16 * mib, dtype=torch.uint8, device="mps")
++print(torch.mps.driver_allocated_memory(), budget)
++"""
++        env = {**os.environ, "PYTORCH_ALLOC_CONF": "mps_large_alloc_threshold_mb:0"}
++        env.pop("PYTORCH_CUDA_ALLOC_CONF", None)
++        output = subprocess.check_output([sys.executable, "-c", code], env=env, text=True)
++        reserved, budget = map(int, output.split())
++        self.assertLessEqual(reserved, budget)
++
+     def test_large_alloc_threshold(self):
+         def heap_growth(threshold_mb):
+             torch._C._accelerator_setAllocatorSettings(f"mps_large_alloc_threshold_mb:{threshold_mb}")
