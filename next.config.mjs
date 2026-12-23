@@ -8,6 +8,9 @@ const nextConfig = {
       { source: '/v1', destination: '/v1/index.html' },
       { source: '/v1/:page(projects|architecture)', destination: '/v1/:page/index.html' },
       { source: '/v1/:page(projects|architecture)/', destination: '/v1/:page/index.html' },
+      // Enzo's own pages (public/enzo): home, privacy policy and terms.
+      { source: '/enzo', destination: '/enzo/index.html' },
+      { source: '/enzo/:page(privacy|terms)', destination: '/enzo/:page.html' },
     ];
   },
 };
