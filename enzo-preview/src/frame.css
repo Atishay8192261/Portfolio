@@ -10,7 +10,10 @@
 body {
   overscroll-behavior: auto;
 }
-/* How far the open approval starts below what was said before it: see openAtCard in main.js. */
+/* How far the open approval starts below what came before it: see openAtCard in main.js. */
 .needs-row {
-  margin-top: var(--above, 104px);
+  margin-bottom: var(--above, 104px);
+}
+.needs-row + .approval {
+  margin-top: 0;
 }

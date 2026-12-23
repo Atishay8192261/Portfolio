@@ -124,24 +124,23 @@ const until = async (find, ms = 4000) => {
 };
 
 /**
- * The approval card is the point of the chat, so the chat opens at it: "Needs you" just below the
- * top bar, the card whole, and its buttons above the message box. What was said before is one
- * scroll up, so no half message shows behind the bar.
+ * The approval card is the point of the chat, so the chat opens at it: the card whole, below the
+ * top bar and the menu button, its buttons above the message box. What came before is one scroll
+ * up, so no half message shows behind the bar.
  */
 function openAtCard(box) {
   const chat = box.querySelector(".thread");
-  const need = box.querySelector(".needs-row");
   const card = box.querySelector(".approval");
   const dock = box.querySelector(".composer");
-  if (!chat || !need || !card || !dock) return;
+  if (!chat || !card || !dock) return;
   const wide = getComputedStyle(chat).overflowY === "auto";
   const scroller = wide ? chat : document.scrollingElement;
   scroller.scrollTop = scroller.scrollHeight;
-  // A wide chat fades out up to 100px from the top; a small one has its menu button to 110px.
-  const top = need.getBoundingClientRect().top;
-  const room = dock.getBoundingClientRect().top - card.getBoundingClientRect().bottom - 4;
-  const down = Math.max(0, Math.min((wide ? 100 : 72) - top, room));
-  box.style.setProperty("--above", `${Math.ceil(top + down)}px`);
+  // A wide chat fades out up to 100px from the top; a small one has its menu button to 112px.
+  const at = card.getBoundingClientRect();
+  const room = dock.getBoundingClientRect().top - at.bottom - 4;
+  const down = Math.max(0, Math.min((wide ? 100 : 120) - at.top, room));
+  box.style.setProperty("--above", `${Math.ceil(at.top + down)}px`);
   scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - down;
 }
 

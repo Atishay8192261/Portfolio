@@ -160,7 +160,7 @@ code{font:400 .875em/1.5 var(--mono)}
   .hero h1{font-size:40px;line-height:42px}
   .lede{font-size:17px;line-height:26px}
   .tabs.bleed{margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter)}
-  .stage{height:min(680px,calc(100svh - 150px));min-height:540px;margin-top:16px}
+  .stage{height:min(680px,calc(100svh - 150px));min-height:632px;margin-top:16px}
   .under{display:block}
   .under p:last-child{text-align:left;margin-top:8px}
   .sec{padding-top:80px}

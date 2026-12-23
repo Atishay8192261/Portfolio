@@ -47,22 +47,22 @@ test.describe("each preview, clicked through", () => {
     const { enzo } = await open(page);
     const at = (l) => l.boundingBox();
     const card = await at(enzo.locator(".approval"));
-    const need = await at(enzo.locator(".needs-row"));
     const send = await at(enzo.getByRole("button", { name: "Send", exact: true }));
     const dock = await at(enzo.locator(".composer"));
     const more = await at(enzo.getByRole("button", { name: "More", exact: true }));
-    const frame = await at(page.locator(".stage iframe"));
     const search = await at(enzo.getByRole("button", { name: /^Search/ }).first());
-    // The buttons are clear of the message box, and "Needs you" is clear of the top bar.
+    // The card is whole: below the top bar, and its buttons clear of the message box.
+    expect(card.y).toBeGreaterThan(search.y + search.height);
     expect(send.y + send.height).toBeLessThan(dock.y);
-    expect(need.y).toBeGreaterThan(search.y + search.height);
-    // Everything said before is above the frame, not half behind the bar.
-    const said = await enzo.locator(".items > li").evaluateAll((all) => all.map((e) => e.getBoundingClientRect().bottom));
-    expect(Math.max(...said)).toBeLessThanOrEqual(1);
+    // Everything before it is above the frame, not half behind the bar.
+    const before = await enzo
+      .locator(".items > li, .needs-row > *")
+      .evaluateAll((all) => all.map((e) => e.getBoundingClientRect().bottom));
+    expect(before.length).toBeGreaterThan(3);
+    expect(Math.max(...before)).toBeLessThanOrEqual(1);
     // The menu button doesn't sit on the card.
     const apart = more.y + more.height <= card.y || more.x >= card.x + card.width;
     expect(apart).toBe(true);
-    expect(card.y - frame.y).toBeGreaterThan(100);
   });
 
   test("approve an email: Don't send, then ask for a reminder and find it in Settings", async ({ page }) => {
