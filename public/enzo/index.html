@@ -2,43 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enzo, a personal AI agent on your own computer</title>
 <meta name="description" content="Enzo is an open-source AI agent that runs on your computer. It reads your email, calendar and files when you ask, and asks before it acts.">
+<link rel="canonical" href="https://enzo.atie.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enzo">
+<meta property="og:title" content="Enzo, a personal AI agent on your own computer">
+<meta property="og:description" content="Enzo is an open-source AI agent that runs on your computer. It reads your email, calendar and files when you ask, and asks before it acts.">
+<meta property="og:url" content="https://enzo.atie.dev/">
+<meta property="og:image" content="https://enzo.atie.dev/enzo/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enzo asking before it sends an email, beside its Home screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="/enzo/enzo.svg">
-<style>
-:root{color-scheme:light dark;--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#5b5b61,#a9a9b1);--bg:light-dark(#fbfbfc,#141416);--card:light-dark(#fff,#1d1d20);--line:light-dark(rgb(29 29 31/.12),rgb(245 245 247/.14))}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Variable",Inter,system-ui,sans-serif}
-header,main,footer{max-width:760px;margin:0 auto;padding:0 24px}header{display:flex;align-items:center;gap:20px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
-header a.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto}header img{width:26px;height:26px}
-a{color:inherit;text-underline-offset:3px}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
-h1{font-size:clamp(36px,7vw,56px);margin:28px 0 16px}h2{font-size:27px;margin:44px 0 10px}p,ul{margin:0 0 16px}ul{padding-left:22px}li{margin:6px 0}
-.lead{font-size:20px;color:var(--soft);max-width:34em}.soft{color:var(--soft)}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
-pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
-.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:20px;margin:32px 0 8px}
-footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;display:flex;gap:20px;flex-wrap:wrap}
-</style>
+<link rel="preload" href="/enzo/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/enzo/site.css">
+<script type="module" src="/enzo/site.js"></script>
 </head>
 <body>
-<header><a class="brand" href="/enzo"><img src="/enzo/enzo.svg" alt="">Enzo</a><a href="/enzo/privacy">Privacy</a><a href="/enzo/terms">Terms</a><a href="https://github.com/Atishay8192261/Enzo">GitHub</a></header>
-<main>
-<h1>Enzo</h1>
-<p class="lead">A personal AI agent that runs on your own computer. It helps you research, plan, handle email and write code, and it asks before it acts.</p>
-<img class="shot" src="/enzo/enzo-chat.webp" alt="Enzo in the browser: today's plan and goals on the left, a chat with a flight card on the right">
-<p class="soft">The screen uses sample data.</p>
-<h2>Install</h2>
-<p>On a Mac or Linux, in a terminal. On Windows, use WSL.</p>
-<pre>curl -fsSL https://github.com/Atishay8192261/Enzo/releases/latest/download/install.sh | sh
-enzo</pre>
-<p>Enzo is free and open source. You connect your own account with an AI model provider, or a model that runs on your computer.</p>
-<h2>What it does</h2>
-<ul>
-<li><strong>Research and plans.</strong> Ask for a report with its sources, a trip plan or a reminder.</li>
-<li><strong>Your day.</strong> A short brief of your email and calendar, if you turn it on.</li>
-<li><strong>Code.</strong> Enzo shows you each change before it makes it.</li>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/enzo" translate="no"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c"><circle cx="50" cy="50" r="40.5"/></clipPath></defs><circle cx="50" cy="50" r="40.5" fill="none" stroke="currentColor" stroke-width="9"/><path clip-path="url(#c)" fill="currentColor" d="M0 62C30 50 70 50 100 62V100H0Z"/></svg>Enzo</a>
+<nav aria-label="Main"><a href="#preview-title">Try it</a><a href="#built">How it’s built</a><a href="/enzo/privacy">Privacy</a><a class="keep" href="https://github.com/Atishay8192261/Enzo">GitHub</a></nav>
+<a class="btn" href="#install">Install</a>
+</div></header>
+<main id="main">
+<div class="wrap">
+<section class="hero">
+<h1>An AI agent that lives on your computer and asks first</h1>
+<div class="say">
+<p class="lede">Enzo reads your email, calendar and files when you ask, and works on a schedule. Before it sends, pays or deletes, it stops for your yes.</p>
+<div class="cmd"><code tabindex="0" aria-label="Install command">curl -fsSL https://github.com/Atishay8192261/Enzo/releases/latest/download/install.sh | sh</code><button type="button" data-copy aria-live="polite">Copy</button></div>
+<p class="small">Free and open source. macOS and Linux, Windows through WSL.</p>
+</div>
+</section>
+<section aria-labelledby="preview-title">
+<h2 class="sr" id="preview-title">Try Enzo here</h2>
+<div class="tabs bleed" role="tablist" aria-label="Parts of Enzo to try" data-for="preview"><button type="button" role="tab" id="tab-ask" data-scene="ask" data-say="Press Send, Edit or Don’t send. Then type an ask of your own." aria-controls="preview" aria-selected="true">Approve an email</button><button type="button" role="tab" id="tab-home" data-scene="home" data-say="Press Arrange to move the widgets. Press Review to answer what waits." aria-controls="preview" aria-selected="false" tabindex="-1">Home</button><button type="button" role="tab" id="tab-connect" data-scene="connect" data-say="Open Suggested and connect a service. You see its tools before you add it." aria-controls="preview" aria-selected="false" tabindex="-1">Connections</button><button type="button" role="tab" id="tab-schedule" data-scene="schedule" data-say="Open a task to see its past runs. Pause it, or cancel it." aria-controls="preview" aria-selected="false" tabindex="-1">Scheduled tasks</button><button type="button" role="tab" id="tab-remember" data-scene="remember" data-say="Pick what Enzo may bring up, and keep sensitive topics out." aria-controls="preview" aria-selected="false" tabindex="-1">Memories</button></div>
+<div class="stage" id="preview" role="tabpanel" aria-labelledby="tab-ask">
+<picture>
+<source srcset="/enzo/img/phone-dark.webp" media="(max-width:640px) and (prefers-color-scheme:dark)">
+<source srcset="/enzo/img/phone-light.webp" media="(max-width:640px)">
+<source srcset="/enzo/img/desk-dark.webp" media="(prefers-color-scheme:dark)">
+<img src="/enzo/img/desk-light.webp" width="1200" height="724" alt="Enzo asks before it sends an email to Sam. The email, with Send, Edit and Don’t send, is on the card." fetchpriority="high">
+</picture>
+<button type="button" class="shield" hidden><span>Tap to try it</span></button>
+</div>
+<div class="under"><p data-hint aria-live="polite">Press Send, Edit or Don’t send. Then type an ask of your own.</p><p>This is Enzo 0.4.1’s own interface on sample data. No AI model runs here, and nothing you type leaves this page.</p></div>
+</section>
+
+<section class="sec">
+<h2>It does the work. You keep the say.</h2>
+<ul class="facts">
+<li><h3>It shows you the exact thing first</h3><p>You see the whole email, event or code change on a card, and press yes or no. An email asks every time, even if you just approved one.</p></li>
+<li><h3>It stays on your computer</h3><p>Chats, memories and settings sit in a database on your machine. Enzo has no server of its own for your data to pass through.</p></li>
+<li><h3>It works while you do something else</h3><p>A morning brief, reminders, and tasks that run every day or every week. You can pause or cancel each one.</p></li>
+<li><h3>You bring the AI model</h3><p>Sign in with your ChatGPT plan, or use a key from Anthropic, OpenAI, xAI or Moonshot. Enzo picks the model for each task, or you do.</p></li>
 </ul>
+</section>
+
+<section class="sec">
+<h2>One Enzo, in the browser and the terminal</h2>
+<div class="shots">
+<figure class="wide"><picture><source srcset="/enzo/img/home-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/home-light.webp" width="1200" height="750" alt="Enzo’s Home, full window: today’s plan, an email waiting for a yes, and widgets for calendar, inbox, goals and weather" loading="lazy" decoding="async"></picture><figcaption><strong>Home.</strong> What needs you, what happened, and widgets you can move.</figcaption></figure>
+<figure class="third"><picture><source srcset="/enzo/img/phone-home-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/phone-home-light.webp" width="390" height="780" alt="Home on a phone-size window" loading="lazy" decoding="async"></picture><figcaption><strong>Small windows.</strong> The same app, one column.</figcaption></figure>
+<figure class="third"><picture><source srcset="/enzo/img/phone-schedule-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/phone-schedule-light.webp" width="390" height="780" alt="A scheduled task with its schedule and its past runs" loading="lazy" decoding="async"></picture><figcaption><strong>Scheduled tasks.</strong> When it runs next, and what each run found.</figcaption></figure>
+<figure class="third"><picture><source srcset="/enzo/img/phone-connect-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/phone-connect-light.webp" width="390" height="780" alt="A new connection, listing which of its tools only read and which ask first" loading="lazy" decoding="async"></picture><figcaption><strong>Connections.</strong> Which tools only read, and which ask first.</figcaption></figure>
+</div>
+<p class="small">These pictures are Enzo 0.4.1 with sample data.</p>
+</section>
+
+<section class="sec" id="install">
+<h2>Install it with one command</h2>
+<div class="cmd"><code tabindex="0" aria-label="Install command">curl -fsSL https://github.com/Atishay8192261/Enzo/releases/latest/download/install.sh | sh</code><button type="button" data-copy aria-live="polite">Copy</button></div>
+<div class="steps">
+<ol>
+<li><div><h3>Install</h3><p>It goes into your home folder. Every file is checked against the release before anything is installed.</p></div></li>
+<li><div><h3>Run <code>enzo</code></h3><p>The first start sets up its database and opens the setup. Prefer the browser? Run <code>enzo web</code>.</p></div></li>
+<li><div><h3>Connect your model account</h3><p>Your ChatGPT plan or your API key pays for the answers. Google and GitHub are optional.</p></div></li>
+</ol>
+<div class="term">
+<div class="tabs" role="tablist" aria-label="Terminal output" data-for="term"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Install</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">First run</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Commands</button></div>
+<pre id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">Installing Enzo…
+<span class="d">Using uv at /home/you/.local/bin/uv
+Downloading Enzo and checking every file
+  against the SHA-256 this release pins…
+Resolved 101 packages in 21ms
+Prepared 101 packages in 4ms
+Installed 101 packages in 49ms
+Installed 2 executables: enzo, enzo-server</span>
+
+Enzo is installed. Start it with:  enzo
+Check everything with:  enzo doctor</pre>
+<pre id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden>Set up Enzo   <span class="d">step 1 of 4</span>
+● Model  <span class="d">○ Search  ○ Google  ○ GitHub</span>
+
+Your model account
+<span class="d">Enzo thinks with your own model account: your
+ChatGPT plan or your key pays, and Enzo ships
+no model.</span>
+
+› 1. Sign in with ChatGPT
+  2. Claude API key
+  3. OpenAI API key
+  4. Grok (xAI) API key
+  5. Kimi (Moonshot) API key
+  6. Skip for now</pre>
+<pre id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0" hidden>enzo           <span class="d">open the terminal app</span>
+enzo web       <span class="d">open it in the browser</span>
+enzo -c        <span class="d">go back to your last terminal chat</span>
+enzo ask "…"   <span class="d">one question, from a script</span>
+enzo doctor    <span class="d">check the installation</span>
+enzo update    <span class="d">get the newest version</span>
+enzo deploy    <span class="d">keep it on, on a machine you own</span>
+enzo stop      <span class="d">stop it, scheduled work included</span></pre>
+</div>
+</div>
+<p class="small">Step by step, with what you should see: <a href="https://github.com/Atishay8192261/Enzo/blob/main/docs/setup.md">the setup guide</a>.</p>
+</section>
+
+<section class="sec" id="built">
+<h2>How it’s built</h2>
+<dl class="rows">
+<div><dt>The agent</dt><dd>Python and FastAPI. It routes between models, runs typed tools, keeps memory and handles approvals. PostgreSQL and vector search come bundled.</dd></div>
+<div><dt>The apps</dt><dd>React in the browser, OpenTUI in the terminal. Both share one TypeScript client.</dd></div>
+<div><dt>The decisions</dt><dd>110 of them are written down, each with its reason. <a href="https://github.com/Atishay8192261/Enzo/tree/v0.4.1/docs/adr">Read the decision records</a>.</dd></div>
+<div><dt>The tests</dt><dd>3,325 server tests in 0.4.1, and web and terminal tests beside them. They run on every change. <a href="https://github.com/Atishay8192261/Enzo/actions/workflows/ci.yml">See the runs</a>.</dd></div>
+<div><dt>What’s still open</dt><dd>10 of the 12 checks in the spec pass on real AI models. The other two are listed with the reason. <a href="https://github.com/Atishay8192261/Enzo/blob/v0.4.1/docs/verification.md">Read the report</a>.</dd></div>
+<div><dt>Who made it</dt><dd><a href="https://www.atie.dev">Atishay Jain</a>, starting on November 17, 2026: the spec, the design and product calls, the reviews, and the tests on a real laptop. AI coding agents did most of the typing. <a href="https://github.com/Atishay8192261/Enzo#how-i-built-this">How that worked</a>.</dd></div>
+</dl>
+</section>
+
+<section class="sec google">
 <h2>What it does with your Google Account</h2>
+<div>
 <p>Connecting Google is up to you. If you do, Enzo can:</p>
 <ul>
 <li><strong>Gmail:</strong> find and read your email to answer you. Send an email or save a draft after you approve its exact text.</li>
@@ -46,7 +147,10 @@ enzo</pre>
 <li><strong>Google Drive:</strong> find and read your files. Save a new file after you approve it.</li>
 </ul>
 <p>Enzo never deletes email, and never shares, moves or deletes your Drive files. Your data goes from Google to your computer, and the parts needed for an answer go to the AI model you chose. It never passes through a server of ours. The <a href="/enzo/privacy">privacy policy</a> has the details.</p>
+</div>
+</section>
+</div>
 </main>
-<footer><span>Enzo, by Atishay Jain</span><a href="/enzo/privacy">Privacy</a><a href="/enzo/terms">Terms</a><a href="https://github.com/Atishay8192261/Enzo">GitHub</a></footer>
+<footer class="foot"><div class="wrap"><span>Enzo, by <a href="https://www.atie.dev">Atishay Jain</a></span><a href="/enzo/privacy">Privacy</a><a href="/enzo/terms">Terms</a><a href="https://github.com/Atishay8192261/Enzo">GitHub</a><a href="https://github.com/Atishay8192261/Enzo/blob/main/LICENSE">Apache 2.0</a></div></footer>
 </body>
 </html>
