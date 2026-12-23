@@ -176,3 +176,4 @@ code{font:400 .875em/1.5 var(--mono)}
   .foot span{flex-basis:100%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (max-width:379px){.stage{min-height:700px}}

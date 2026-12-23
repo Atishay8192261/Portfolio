@@ -43,7 +43,9 @@ test.describe("each preview, clicked through", () => {
     expect(wrong).toEqual([]);
   });
 
-  test("approve an email opens clean: nothing behind the top bar, nothing on the card", async ({ page }) => {
+  for (const size of [null, { width: 320, height: 700 }, { width: 390, height: 664 }, { width: 1280, height: 720 }])
+  test(`approve an email opens clean${size ? ` at ${size.width}x${size.height}` : ""}: nothing behind the top bar, nothing on the card`, async ({ page }) => {
+    if (size) await page.setViewportSize(size);
     const { enzo } = await open(page);
     const at = (l) => l.boundingBox();
     const card = await at(enzo.locator(".approval"));
