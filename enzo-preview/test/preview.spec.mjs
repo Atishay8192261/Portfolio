@@ -116,6 +116,10 @@ test.describe("each preview, clicked through", () => {
     await expect(enzo.getByText(/One thing to do: update PostgreSQL/)).toHaveCount(0);
     await enzo.getByRole("button", { name: /^Review/ }).click();
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toBeVisible();
+    // It lands on the card, with nothing half behind the top bar.
+    await expect
+      .poll(() => enzo.locator(".needs-row > *").evaluate((e) => e.getBoundingClientRect().bottom))
+      .toBeLessThanOrEqual(1);
     expect(wrong).toEqual([]);
   });
 
