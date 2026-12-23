@@ -29,10 +29,6 @@ test.describe("each preview, clicked through", () => {
     const { enzo, wrong } = await open(page);
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toBeVisible();
     await expect(enzo.getByRole("article", { name: "The email" })).toContainText("sam@example.com");
-    // It opens with the card's buttons in sight, above the message box.
-    const send = await enzo.getByRole("button", { name: "Send", exact: true }).boundingBox();
-    const box = await enzo.locator('textarea[aria-label="Message"]').boundingBox();
-    expect(send.y + send.height).toBeLessThan(box.y);
     await enzo.getByRole("button", { name: "Send", exact: true }).click();
     const sent = enzo.getByText("Sent to Sam.");
     await expect(sent).toBeVisible();
@@ -45,6 +41,28 @@ test.describe("each preview, clicked through", () => {
       .toBeGreaterThan(0);
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toHaveCount(0);
     expect(wrong).toEqual([]);
+  });
+
+  test("approve an email opens clean: nothing behind the top bar, nothing on the card", async ({ page }) => {
+    const { enzo } = await open(page);
+    const at = (l) => l.boundingBox();
+    const card = await at(enzo.locator(".approval"));
+    const need = await at(enzo.locator(".needs-row"));
+    const send = await at(enzo.getByRole("button", { name: "Send", exact: true }));
+    const dock = await at(enzo.locator(".composer"));
+    const more = await at(enzo.getByRole("button", { name: "More", exact: true }));
+    const frame = await at(page.locator(".stage iframe"));
+    const search = await at(enzo.getByRole("button", { name: /^Search/ }).first());
+    // The buttons are clear of the message box, and "Needs you" is clear of the top bar.
+    expect(send.y + send.height).toBeLessThan(dock.y);
+    expect(need.y).toBeGreaterThan(search.y + search.height);
+    // Everything said before is above the frame, not half behind the bar.
+    const said = await enzo.locator(".items > li").evaluateAll((all) => all.map((e) => e.getBoundingClientRect().bottom));
+    expect(Math.max(...said)).toBeLessThanOrEqual(1);
+    // The menu button doesn't sit on the card.
+    const apart = more.y + more.height <= card.y || more.x >= card.x + card.width;
+    expect(apart).toBe(true);
+    expect(card.y - frame.y).toBeGreaterThan(100);
   });
 
   test("approve an email: Don't send, then ask for a reminder and find it in Settings", async ({ page }) => {

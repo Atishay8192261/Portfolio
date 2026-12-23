@@ -49,7 +49,7 @@ const result = (id) => ({ role: "tool", parts: [{ type: "tool_result", call_id: 
 export const EMAIL = {
   to: ["sam@example.com"],
   subject: "Dinner on Friday",
-  body: "Hi Sam,\n\nFriday at 7 works. I booked a table for two at Harbor Room.\n\nSee you then,\nAlex",
+  body: "Hi Sam,\n\nFriday at 7 works. See you then.\n\nAlex",
 };
 
 /** The email card, worded as Enzo's Gmail connector words it. */
@@ -89,7 +89,7 @@ export function fresh() {
         pinned: true,
         last: minutesAgo(1),
         messages: [
-          { role: "user", parts: [text("Tell Sam Friday at 7 works. I booked Harbor Room.")] },
+          { role: "user", parts: [text("Tell Sam Friday at 7 works.")] },
           {
             role: "assistant",
             parts: [step("s1", "gmail_search_threads", "Searching your email for “Sam dinner”")],

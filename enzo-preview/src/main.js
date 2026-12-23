@@ -123,6 +123,28 @@ const until = async (find, ms = 4000) => {
   }
 };
 
+/**
+ * The approval card is the point of the chat, so the chat opens at it: "Needs you" just below the
+ * top bar, the card whole, and its buttons above the message box. What was said before is one
+ * scroll up, so no half message shows behind the bar.
+ */
+function openAtCard(box) {
+  const chat = box.querySelector(".thread");
+  const need = box.querySelector(".needs-row");
+  const card = box.querySelector(".approval");
+  const dock = box.querySelector(".composer");
+  if (!chat || !need || !card || !dock) return;
+  const wide = getComputedStyle(chat).overflowY === "auto";
+  const scroller = wide ? chat : document.scrollingElement;
+  scroller.scrollTop = scroller.scrollHeight;
+  // A wide chat fades out up to 100px from the top; a small one has its menu button to 110px.
+  const top = need.getBoundingClientRect().top;
+  const room = dock.getBoundingClientRect().top - card.getBoundingClientRect().bottom - 4;
+  const down = Math.max(0, Math.min((wide ? 100 : 72) - top, room));
+  box.style.setProperty("--above", `${Math.ceil(top + down)}px`);
+  scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - down;
+}
+
 let root = null;
 let turn = 0;
 
@@ -163,13 +185,7 @@ async function show(name) {
   } else if (scene.hash === "home") await until(() => document.querySelector(".hcard.today"));
   else await until(() => document.querySelector(".approval"));
   if (mine !== turn) return;
-  // The approval card is the point of the chat: its buttons are in view, clear of the message box.
-  if (name === "ask" || !SCENES[name]) {
-    const chat = document.querySelector(".thread");
-    if (chat) chat.scrollTop = chat.scrollHeight;
-    // In a small window the page itself is what scrolls.
-    scrollTo(0, document.documentElement.scrollHeight);
-  }
+  if (name === "ask" || !SCENES[name]) openAtCard(box);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   page.classList.remove("changing");
   parent.postMessage({ enzo: "shown", scene: name }, location.origin);
