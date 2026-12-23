@@ -11,10 +11,10 @@
 <meta property="og:title" content="Enzo, a personal AI agent on your own computer">
 <meta property="og:description" content="Enzo is an open-source AI agent that runs on your computer. It reads your email, calendar and files when you ask, and asks before it acts.">
 <meta property="og:url" content="https://enzo.atie.dev/">
-<meta property="og:image" content="https://enzo.atie.dev/enzo/img/share.png">
+<meta property="og:image" content="https://enzo.atie.dev/enzo/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Enzo asking before it sends an email, beside its Home screen">
+<meta property="og:image:alt" content="Enzo’s first screen, before sunrise">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
@@ -44,12 +44,7 @@
 <h2 class="sr" id="preview-title">Try Enzo here</h2>
 <div class="tabs bleed" role="tablist" aria-label="Parts of Enzo to try" data-for="preview"><button type="button" role="tab" id="tab-ask" data-scene="ask" data-say="Press Send, Edit or Don’t send. Then type an ask of your own." aria-controls="preview" aria-selected="true">Approve an email</button><button type="button" role="tab" id="tab-home" data-scene="home" data-say="Press Arrange to move the widgets. Press Review to answer what waits." aria-controls="preview" aria-selected="false" tabindex="-1">Home</button><button type="button" role="tab" id="tab-connect" data-scene="connect" data-say="Open Suggested and connect a service. You see its tools before you add it." aria-controls="preview" aria-selected="false" tabindex="-1">Connections</button><button type="button" role="tab" id="tab-schedule" data-scene="schedule" data-say="Open a task to see its past runs. Pause it, or cancel it." aria-controls="preview" aria-selected="false" tabindex="-1">Scheduled tasks</button><button type="button" role="tab" id="tab-remember" data-scene="remember" data-say="Pick what Enzo may bring up, and keep sensitive topics out." aria-controls="preview" aria-selected="false" tabindex="-1">Memories</button></div>
 <div class="stage" id="preview" role="tabpanel" aria-labelledby="tab-ask">
-<picture>
-<source srcset="/enzo/img/phone-dark.webp" media="(max-width:640px) and (prefers-color-scheme:dark)">
-<source srcset="/enzo/img/phone-light.webp" media="(max-width:640px)">
-<source srcset="/enzo/img/desk-dark.webp" media="(prefers-color-scheme:dark)">
-<img src="/enzo/img/desk-light.webp" width="1200" height="724" alt="Enzo asks before it sends an email to Sam. The email, with Send, Edit and Don’t send, is on the card." fetchpriority="high">
-</picture>
+<noscript><img src="/enzo/img/chat.webp" width="1200" height="750" alt="Enzo in the browser: today’s plan and goals on the left, a chat with flights to choose from on the right"></noscript>
 <button type="button" class="shield" hidden><span>Tap to try it</span></button>
 </div>
 <div class="under"><p data-hint aria-live="polite">Press Send, Edit or Don’t send. Then type an ask of your own.</p><p>This is Enzo 0.4.1’s own interface on sample data. No AI model runs here, and nothing you type leaves this page.</p></div>
@@ -68,12 +63,11 @@
 <section class="sec">
 <h2>One Enzo, in the browser and the terminal</h2>
 <div class="shots">
-<figure class="wide"><picture><source srcset="/enzo/img/home-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/home-light.webp" width="1200" height="750" alt="Enzo’s Home, full window: today’s plan, an email waiting for a yes, and widgets for calendar, inbox, goals and weather" loading="lazy" decoding="async"></picture><figcaption><strong>Home.</strong> What needs you, what happened, and widgets you can move.</figcaption></figure>
-<figure class="third"><picture><source srcset="/enzo/img/phone-home-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/phone-home-light.webp" width="390" height="780" alt="Home on a phone-size window" loading="lazy" decoding="async"></picture><figcaption><strong>Small windows.</strong> The same app, one column.</figcaption></figure>
-<figure class="third"><picture><source srcset="/enzo/img/phone-schedule-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/phone-schedule-light.webp" width="390" height="780" alt="A scheduled task with its schedule and its past runs" loading="lazy" decoding="async"></picture><figcaption><strong>Scheduled tasks.</strong> When it runs next, and what each run found.</figcaption></figure>
-<figure class="third"><picture><source srcset="/enzo/img/phone-connect-dark.webp" media="(prefers-color-scheme:dark)"><img src="/enzo/img/phone-connect-light.webp" width="390" height="780" alt="A new connection, listing which of its tools only read and which ask first" loading="lazy" decoding="async"></picture><figcaption><strong>Connections.</strong> Which tools only read, and which ask first.</figcaption></figure>
+<figure class="wide"><img src="/enzo/img/first-run.webp" srcset="/enzo/img/first-run-small.webp 1200w, /enzo/img/first-run.webp 2000w" sizes="(max-width:1248px) 94vw, 1200px" width="2000" height="1250" alt="Enzo’s first screen, at night before sunrise. A button says Wake Enzo up." loading="lazy" decoding="async"><figcaption><strong>The first start.</strong> It asks your name, connects your model account, and goes from night to day as you do.</figcaption></figure>
+<figure class="most"><img src="/enzo/img/chat.webp" width="1200" height="750" alt="Enzo in the browser: today’s plan and goals on the left, a chat with flights to choose from on the right" loading="lazy" decoding="async"><figcaption><strong>Home beside the chat.</strong> Answers come as cards you can act on.</figcaption></figure>
+<figure class="rest"><img src="/enzo/img/phone.webp" width="390" height="844" alt="The same chat in a phone-size window" loading="lazy" decoding="async"><figcaption><strong>Small windows.</strong> The same app, in one column.</figcaption></figure>
 </div>
-<p class="small">These pictures are Enzo 0.4.1 with sample data.</p>
+<p class="small">Pictures of Enzo itself. The names, plans and prices in them are sample data.</p>
 </section>
 
 <section class="sec" id="install">

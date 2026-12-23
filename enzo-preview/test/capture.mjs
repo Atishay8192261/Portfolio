@@ -1,10 +1,9 @@
-// Takes the pictures the page shows, pictures of the page itself, a recording, and its weight.
+// Takes pictures of the page, a recording, and its weight.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, devices, webkit } from "@playwright/test";
 
 const SITE = process.env.SITE ?? "http://127.0.0.1:3000";
 const out = new URL("../out/", import.meta.url).pathname;
-mkdirSync(`${out}img`, { recursive: true });
 mkdirSync(`${out}page`, { recursive: true });
 const chrome = await chromium.launch();
 const only = process.argv[2];
@@ -14,39 +13,6 @@ const settle = (page) =>
     await document.fonts.ready;
     await new Promise((r) => setTimeout(r, 500));
   });
-
-/** Enzo by itself, as the frame shows it. */
-async function enzo(name, scene, size, scheme, then) {
-  const page = await chrome.newPage({ viewport: size, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: "reduce" });
-  await page.goto(`${SITE}/enzo/app/app.html?still&scene=${scene}&theme=${scheme}`);
-  await page.locator("html:not(.changing) #root *").first().waitFor();
-  await then?.(page);
-  await settle(page);
-  await page.screenshot({ path: `${out}img/${name}-${scheme}.png` });
-  await page.close();
-}
-
-async function pictures() {
-  const phone = { width: 390, height: 780 };
-  const jobs = [];
-  for (const scheme of ["light", "dark"]) {
-    jobs.push(
-      enzo("desk", "ask", { width: 1200, height: 724 }, scheme),
-      enzo("home", "home", { width: 1200, height: 750 }, scheme),
-      enzo("phone", "ask", { width: 358, height: 680 }, scheme),
-      enzo("phone-home", "home", phone, scheme),
-      enzo("phone-schedule", "schedule", phone, scheme, (p) =>
-        p.getByRole("button", { name: /^Read the release notes/ }).click()),
-      enzo("phone-connect", "connect", phone, scheme, async (p) => {
-        await p.getByRole("button", { name: "Suggested" }).click();
-        await p.getByRole("button", { name: "Connect Notion" }).click();
-        await p.getByRole("button", { name: "Add Notion" }).waitFor();
-      }),
-    );
-  }
-  jobs.push(enzo("share", "ask", { width: 1200, height: 630 }, "light"));
-  await Promise.all(jobs);
-}
 
 async function pages() {
   const sizes = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
@@ -136,6 +102,6 @@ async function weight() {
   console.log(lines.join("\n"));
 }
 
-const jobs = { pictures, pages, recording, weight };
+const jobs = { pages, recording, weight };
 for (const [name, job] of Object.entries(jobs)) if (!only || only === name) await job();
 await chrome.close();

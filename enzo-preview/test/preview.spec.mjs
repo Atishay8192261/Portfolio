@@ -262,7 +262,7 @@ test("without JavaScript the page still reads whole", async ({ browser, baseURL 
   const page = await context.newPage();
   await page.goto(PAGE);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await expect(page.getByRole("img", { name: /Enzo asks before it sends/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Enzo in the browser/ }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "privacy policy" })).toBeVisible();
   await context.close();
 });
