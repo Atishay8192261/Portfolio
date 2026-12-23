@@ -36,7 +36,8 @@ test.describe("each preview, clicked through", () => {
     await expect
       .poll(async () => {
         const [words, dock] = [await sent.boundingBox(), await enzo.locator('textarea[aria-label="Message"]').boundingBox()];
-        return dock.y - (words.y + words.height);
+        // No box for a moment: the reply being typed makes way for the finished one.
+        return words && dock ? dock.y - (words.y + words.height) : -1;
       })
       .toBeGreaterThan(0);
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toHaveCount(0);
@@ -64,7 +65,7 @@ test.describe("each preview, clicked through", () => {
     expect(Math.max(...before)).toBeLessThanOrEqual(1);
     // The menu button doesn't sit on the card.
     const apart = more.y + more.height <= card.y || more.x >= card.x + card.width;
-    expect(apart).toBe(true);
+    expect(apart, `menu button to ${more.y + more.height}, card from ${card.y}`).toBe(true);
   });
 
   test("approve an email: Don't send, then ask for a reminder and find it in Settings", async ({ page }) => {

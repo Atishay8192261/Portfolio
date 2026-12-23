@@ -69,7 +69,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .tabs button[aria-selected=true]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--text)}
 .tabs button:first-child::after{left:0!important}
 .tabs button:focus-visible{outline-offset:-4px}
-.stage{position:relative;margin-top:24px;height:min(760px,calc(100vh - 176px));min-height:600px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(var(--sky));isolation:isolate}
+.stage{position:relative;margin-top:24px;height:min(760px,calc(100vh - 176px));min-height:612px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(var(--sky));isolation:isolate}
 .stage img,.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .stage img{object-fit:cover;object-position:top left}
 .stage iframe{opacity:0;transition:opacity .25s}
@@ -160,7 +160,8 @@ code{font:400 .875em/1.5 var(--mono)}
   .hero h1{font-size:40px;line-height:42px}
   .lede{font-size:17px;line-height:26px}
   .tabs.bleed{margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter)}
-  .stage{height:min(680px,calc(100svh - 150px));min-height:632px;margin-top:16px}
+  /* Tall enough for the whole email card between Enzo's menu button and its message box. */
+  .stage{height:min(680px,calc(100svh - 150px));min-height:652px;margin-top:16px}
   .under{display:block}
   .under p:last-child{text-align:left;margin-top:8px}
   .sec{padding-top:80px}
@@ -176,4 +177,4 @@ code{font:400 .875em/1.5 var(--mono)}
   .foot span{flex-basis:100%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-@media (max-width:379px){.stage{min-height:700px}}
+@media (max-width:379px){.stage{min-height:736px}}
