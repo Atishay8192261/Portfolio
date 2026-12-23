@@ -29,6 +29,10 @@ test.describe("each preview, clicked through", () => {
     const { enzo, wrong } = await open(page);
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toBeVisible();
     await expect(enzo.getByRole("article", { name: "The email" })).toContainText("sam@example.com");
+    // It opens with the card's buttons in sight, above the message box.
+    const send = await enzo.getByRole("button", { name: "Send", exact: true }).boundingBox();
+    const box = await enzo.locator('textarea[aria-label="Message"]').boundingBox();
+    expect(send.y + send.height).toBeLessThan(box.y);
     await enzo.getByRole("button", { name: "Send", exact: true }).click();
     await expect(enzo.getByText("Sent to Sam.")).toBeVisible();
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toHaveCount(0);

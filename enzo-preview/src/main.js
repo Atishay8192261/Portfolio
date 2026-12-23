@@ -154,11 +154,10 @@ async function show(name) {
   } else if (scene.hash === "home") await until(() => document.querySelector(".hcard.today"));
   else await until(() => document.querySelector(".approval"));
   if (mine !== turn) return;
-  // The approval card is the point of the chat: in view, whole if it fits.
-  if (name === "ask") {
-    const card = document.querySelector(".approval");
-    const all = document.querySelector(".conversation .items");
-    if (card && all) card.scrollIntoView({ block: "end" });
+  // The approval card is the point of the chat: its buttons are in view, clear of the message box.
+  if (name === "ask" || !SCENES[name]) {
+    const chat = document.querySelector(".thread");
+    if (chat) chat.scrollTop = chat.scrollHeight;
   }
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   page.classList.remove("changing");
