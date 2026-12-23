@@ -34,7 +34,15 @@ test.describe("each preview, clicked through", () => {
     const box = await enzo.locator('textarea[aria-label="Message"]').boundingBox();
     expect(send.y + send.height).toBeLessThan(box.y);
     await enzo.getByRole("button", { name: "Send", exact: true }).click();
-    await expect(enzo.getByText("Sent to Sam.")).toBeVisible();
+    const sent = enzo.getByText("Sent to Sam.");
+    await expect(sent).toBeVisible();
+    // The app follows its answer: it ends above the message box, not under it.
+    await expect
+      .poll(async () => {
+        const [words, dock] = [await sent.boundingBox(), await enzo.locator('textarea[aria-label="Message"]').boundingBox()];
+        return dock.y - (words.y + words.height);
+      })
+      .toBeGreaterThan(0);
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toHaveCount(0);
     expect(wrong).toEqual([]);
   });

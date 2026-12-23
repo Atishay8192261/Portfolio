@@ -61,13 +61,22 @@ Element.prototype.scrollIntoView = function scrollIntoView(how) {
   const scroller = page ? document.scrollingElement : box;
   const view = page ? { top: 0, height: innerHeight } : box.getBoundingClientRect();
   const at = this.getBoundingClientRect();
-  const top = at.top - view.top;
+  // The app leaves room for its message box with scroll margins, as a browser honours them.
+  const margin = getComputedStyle(this);
+  const top = at.top - view.top - (parseFloat(margin.scrollMarginTop) || 0);
+  const height =
+    at.bottom - view.top + (parseFloat(margin.scrollMarginBottom) || 0) - top;
+  const toEnd = top + height - view.height;
   const by =
     block === "end"
-      ? top + at.height - view.height
+      ? toEnd
       : block === "center"
-        ? top - (view.height - at.height) / 2
-        : top;
+        ? top - (view.height - height) / 2
+        : block === "nearest"
+          ? top < 0
+            ? top
+            : Math.max(0, Math.min(toEnd, top))
+          : top;
   scroller.scrollTop += by;
 };
 
