@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzo, a personal AI agent on your own computer</title>
+<meta name="description" content="Enzo is an open-source AI agent that runs on your computer. It reads your email, calendar and files when you ask, and asks before it acts.">
+<link rel="icon" href="/enzo/enzo.svg">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#5b5b61,#a9a9b1);--bg:light-dark(#fbfbfc,#141416);--card:light-dark(#fff,#1d1d20);--line:light-dark(rgb(29 29 31/.12),rgb(245 245 247/.14))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Variable",Inter,system-ui,sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 24px}header{display:flex;align-items:center;gap:20px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap}
+header a.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;margin-right:auto}header img{width:26px;height:26px}
+a{color:inherit;text-underline-offset:3px}h1,h2{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(36px,7vw,56px);margin:28px 0 16px}h2{font-size:27px;margin:44px 0 10px}p,ul{margin:0 0 16px}ul{padding-left:22px}li{margin:6px 0}
+.lead{font-size:20px;color:var(--soft);max-width:34em}.soft{color:var(--soft)}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:20px;margin:32px 0 8px}
+footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;display:flex;gap:20px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/enzo"><img src="/enzo/enzo.svg" alt="">Enzo</a><a href="/enzo/privacy">Privacy</a><a href="/enzo/terms">Terms</a><a href="https://github.com/Atishay8192261/Enzo">GitHub</a></header>
+<main>
+<h1>Enzo</h1>
+<p class="lead">A personal AI agent that runs on your own computer. It helps you research, plan, handle email and write code, and it asks before it acts.</p>
+<img class="shot" src="/enzo/enzo-chat.webp" alt="Enzo in the browser: today's plan and goals on the left, a chat with a flight card on the right">
+<p class="soft">The screen uses sample data.</p>
+<h2>Install</h2>
+<p>On a Mac or Linux, in a terminal. On Windows, use WSL.</p>
+<pre>curl -fsSL https://github.com/Atishay8192261/Enzo/releases/latest/download/install.sh | sh
+enzo</pre>
+<p>Enzo is free and open source. You connect your own account with an AI model provider, or a model that runs on your computer.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Research and plans.</strong> Ask for a report with its sources, a trip plan or a reminder.</li>
+<li><strong>Your day.</strong> A short brief of your email and calendar, if you turn it on.</li>
+<li><strong>Code.</strong> Enzo shows you each change before it makes it.</li>
+</ul>
+<h2>What it does with your Google Account</h2>
+<p>Connecting Google is up to you. If you do, Enzo can:</p>
+<ul>
+<li><strong>Gmail:</strong> find and read your email to answer you. Send an email or save a draft after you approve its exact text.</li>
+<li><strong>Google Calendar:</strong> read your events and find a free time. Add, change or delete an event after you approve it.</li>
+<li><strong>Google Drive:</strong> find and read your files. Save a new file after you approve it.</li>
+</ul>
+<p>Enzo never deletes email, and never shares, moves or deletes your Drive files. Your data goes from Google to your computer, and the parts needed for an answer go to the AI model you chose. It never passes through a server of ours. The <a href="/enzo/privacy">privacy policy</a> has the details.</p>
+</main>
+<footer><span>Enzo, by Atishay Jain</span><a href="/enzo/privacy">Privacy</a><a href="/enzo/terms">Terms</a><a href="https://github.com/Atishay8192261/Enzo">GitHub</a></footer>
+</body>
+</html>
