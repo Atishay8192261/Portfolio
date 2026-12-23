@@ -1,0 +1,19 @@
+/* Only what a page inside a page needs. Everything else is Enzo's own CSS. */
+#root {
+  transition: opacity 180ms ease;
+}
+.changing #root,
+.changing body > .overlay {
+  opacity: 0;
+  transition: none;
+}
+body {
+  overscroll-behavior: auto;
+}
+/* How far the open approval starts below what came before it: see openAtCard in main.js. */
+.needs-row {
+  margin-bottom: var(--above, 30vh);
+}
+.needs-row + .approval {
+  margin-top: 0;
+}
