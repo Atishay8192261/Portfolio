@@ -38,8 +38,8 @@ jobs:
         run: |
           export CHROME_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")
           mkdir -p out
-          npx lighthouse $SITE/enzo --quiet --chrome-flags="--headless=new" --output=json --output=html --output-path=out/lighthouse-phone || true
-          npx lighthouse $SITE/enzo --quiet --preset=desktop --chrome-flags="--headless=new" --output=json --output=html --output-path=out/lighthouse-desktop || true
+          npx lighthouse $SITE/enzo --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output=html --output-path=out/lighthouse-phone || true
+          npx lighthouse $SITE/enzo --quiet --preset=desktop --chrome-flags="--headless=new --no-sandbox" --output=json --output=html --output-path=out/lighthouse-desktop || true
           node -e '
             const fs = require("fs");
             for (const s of ["phone", "desktop"]) {

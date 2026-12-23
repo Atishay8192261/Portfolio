@@ -28,7 +28,7 @@ test.describe("each preview, clicked through", () => {
   test("approve an email: Send", async ({ page }) => {
     const { enzo, wrong } = await open(page);
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toBeVisible();
-    await expect(enzo.getByText("sam@example.com")).toBeVisible();
+    await expect(enzo.getByRole("article", { name: "The email" })).toContainText("sam@example.com");
     await enzo.getByRole("button", { name: "Send", exact: true }).click();
     await expect(enzo.getByText("Sent to Sam.")).toBeVisible();
     await expect(enzo.getByRole("heading", { name: "Send this email?" })).toHaveCount(0);
@@ -53,7 +53,7 @@ test.describe("each preview, clicked through", () => {
   test("approve an email: Edit shows a new card with the change", async ({ page }) => {
     const { enzo, wrong } = await open(page);
     await enzo.getByRole("button", { name: "Edit", exact: true }).click();
-    await enzo.getByLabel("Message", { exact: true }).fill("Hi Sam,\n\nMake it 8.\n\nAlex");
+    await enzo.getByRole("form", { name: "Edit the email" }).getByLabel("Message").fill("Hi Sam,\n\nMake it 8.\n\nAlex");
     await enzo.getByRole("button", { name: "Ask Enzo to change it" }).click();
     await expect(enzo.getByRole("article", { name: "The email" })).toContainText("Make it 8.");
     await expect(enzo.getByRole("button", { name: "Send", exact: true })).toBeVisible();
@@ -76,7 +76,8 @@ test.describe("each preview, clicked through", () => {
     await scene(page, "Home");
     await expect(enzo.getByRole("region", { name: "Your brief" })).toBeVisible();
     await enzo.getByRole("button", { name: "Arrange" }).click();
-    await enzo.getByRole("button", { name: "Hide Weather" }).click();
+    // Widgets sway while they can be moved, so "wait until it is still" never ends.
+    await enzo.getByRole("button", { name: "Hide Weather" }).click({ force: true });
     await enzo.getByRole("button", { name: "Done", exact: true }).click();
     await expect(enzo.getByRole("button", { name: "Show Weather" })).toBeVisible();
     await enzo.getByRole("button", { name: /^Dismiss: .*update PostgreSQL/ }).click();
@@ -123,7 +124,7 @@ test.describe("each preview, clicked through", () => {
     await seat.getByRole("button", { name: "Don't bring up" }).click();
     await expect(seat.getByText("quiet")).toBeVisible();
     const topics = enzo.getByRole("checkbox", { name: "Keep sensitive topics out of memory" });
-    await topics.check();
+    await topics.click();
     await expect(topics).toBeChecked();
     expect(wrong).toEqual([]);
   });
@@ -143,13 +144,19 @@ test("no working field takes a key or a password", async ({ page }) => {
   const { enzo } = await open(page);
   await scene(page, "Connections");
   await enzo.getByRole("button", { name: "Manage Google in Accounts" }).click();
-  await expect(enzo.getByRole("heading", { name: "Your accounts" })).toBeVisible();
+  await expect(enzo.getByText(/Keys stay in your computer's vault/)).toBeVisible();
   await page.waitForTimeout(200);
   await expect(enzo.locator('input[type="password"]:not([disabled])')).toHaveCount(0);
 });
 
 test("the page keeps its own scroll, focus and Back while previews change", async ({ page }) => {
   await open(page);
+  // The tabs clear of the header, so pressing one needs no scroll.
+  await page.evaluate(() => {
+    const tabs = document.querySelector(".tabs[data-for=preview]");
+    scrollTo(0, tabs.getBoundingClientRect().top + scrollY - 80);
+  });
+  await page.waitForTimeout(200);
   const before = await page.evaluate(() => [scrollY, history.length]);
   for (const name of ["Home", "Connections", "Scheduled tasks", "Memories", "Approve an email"]) {
     await scene(page, name);
@@ -262,12 +269,14 @@ test("without JavaScript the page still reads whole", async ({ browser, baseURL 
 
 test("every link on the pages answers", async ({ page, request, browserName, isMobile }) => {
   test.skip(browserName !== "chromium" || isMobile, "once is enough");
+  test.setTimeout(120_000);
   const links = new Set();
   for (const path of [PAGE, "/enzo/privacy", "/enzo/terms"]) {
     await page.goto(path);
     for (const l of await page.locator("a[href]").evaluateAll((all) => all.map((a) => a.href))) links.add(l);
   }
   const bad = [];
+  const unsure = [];
   for (const link of links) {
     const [url, hash] = link.split("#");
     if (hash && url.startsWith(new URL(page.url()).origin)) {
@@ -275,9 +284,16 @@ test("every link on the pages answers", async ({ page, request, browserName, isM
       if ((await page.locator(`[id="${hash}"]`).count()) === 0) bad.push(`${link}: no such place`);
       continue;
     }
-    const answer = await request.get(url).catch((e) => ({ status: () => String(e) }));
-    if (answer.status() !== 200) bad.push(`${answer.status()} ${link}`);
+    // GitHub slows down a machine that asks fast: wait and ask again before calling a link dead.
+    let status = 0;
+    for (let go = 0; go < 4 && (status === 0 || status === 429); go++) {
+      if (go) await new Promise((r) => setTimeout(r, 4000 * go));
+      status = await request.get(url).then((r) => r.status(), String);
+    }
+    // atie.dev answers robots with 403 and GitHub may keep saying 429: reported, not hidden.
+    if (status === 429 || (status === 403 && new URL(url).hostname === "www.atie.dev")) unsure.push(`${status} ${link}`);
+    else if (status !== 200) bad.push(`${status} ${link}`);
   }
-  console.log(`checked ${links.size} links`);
+  console.log(`checked ${links.size} links; no clear answer for: ${unsure.join(", ") || "none"}`);
   expect(bad).toEqual([]);
 });
