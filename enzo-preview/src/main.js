@@ -158,6 +158,8 @@ async function show(name) {
   if (name === "ask" || !SCENES[name]) {
     const chat = document.querySelector(".thread");
     if (chat) chat.scrollTop = chat.scrollHeight;
+    // In a small window the page itself is what scrolls.
+    scrollTo(0, document.documentElement.scrollHeight);
   }
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   page.classList.remove("changing");

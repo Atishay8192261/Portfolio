@@ -112,6 +112,7 @@ code{font:400 .875em/1.5 var(--mono)}
 .term .tabs{padding:0 16px}
 .term pre{padding:20px;overflow-x:auto;font:400 13px/22px var(--mono);min-height:330px;tab-size:2}
 .term pre .d{color:var(--text-2)}
+.term pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
 
 .rows{margin-top:48px;border-bottom:1px solid var(--line)}
 .rows>div{display:grid;grid-template-columns:4fr 8fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
