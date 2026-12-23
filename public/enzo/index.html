@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/enzo" translate="no"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c"><circle cx="50" cy="50" r="40.5"/></clipPath></defs><circle cx="50" cy="50" r="40.5" fill="none" stroke="currentColor" stroke-width="9"/><path clip-path="url(#c)" fill="currentColor" d="M0 62C30 50 70 50 100 62V100H0Z"/></svg>Enzo</a>
-<nav aria-label="Main"><a href="#preview-title">Try it</a><a href="#built">How it’s built</a><a href="/enzo/privacy">Privacy</a><a class="keep" href="https://github.com/Atishay8192261/Enzo">GitHub</a></nav>
+<nav aria-label="Main"><a href="#preview-title">Try it</a><a href="#does">What it does</a><a href="/enzo/privacy">Privacy</a><a class="keep" href="https://github.com/Atishay8192261/Enzo">GitHub</a></nav>
 <a class="btn" href="#install">Install</a>
 </div></header>
 <main id="main">
@@ -47,17 +47,30 @@
 <noscript><img src="/enzo/img/chat.webp" width="1200" height="750" alt="Enzo in the browser: today’s plan and goals on the left, a chat with flights to choose from on the right"></noscript>
 <button type="button" class="shield" hidden><span>Tap to try it</span></button>
 </div>
-<div class="under"><p data-hint aria-live="polite">Press Send, Edit or Don’t send. Then type an ask of your own.</p><p>This is Enzo 0.4.1’s own interface on sample data. No AI model runs here, and nothing you type leaves this page.</p></div>
+<div class="under"><p data-hint aria-live="polite">Press Send, Edit or Don’t send. Then type an ask of your own.</p><p>This is Enzo’s real interface on sample data. No AI model runs here, and nothing you type leaves this page.</p></div>
 </section>
 
 <section class="sec">
 <h2>It does the work. You keep the say.</h2>
 <ul class="facts">
-<li><h3>It shows you the exact thing first</h3><p>You see the whole email, event or code change on a card, and press yes or no. An email asks every time, even if you just approved one.</p></li>
-<li><h3>It stays on your computer</h3><p>Chats, memories and settings sit in a database on your machine. Enzo has no server of its own for your data to pass through.</p></li>
-<li><h3>It works while you do something else</h3><p>A morning brief, reminders, and tasks that run every day or every week. You can pause or cancel each one.</p></li>
+<li><h3>You see it before it happens</h3><p>The whole email, event or code change is on a card, and you press yes or no. An email asks every time. If Enzo changes a word after your yes, it has to ask again.</p></li>
+<li><h3>It stays on your computer</h3><p>Chats, memories and settings live on your machine, and the AI model gets only what an answer needs. Keys and sign-ins stay in an encrypted vault it never reads.</p></li>
+<li><h3>A web page can’t use your yes</h3><p>You can let Enzo repeat a step in a chat without asking. Once that chat has read a web page or an email, that stops and it asks again.</p></li>
 <li><h3>You bring the AI model</h3><p>Sign in with your ChatGPT plan, or use a key from Anthropic, OpenAI, xAI or Moonshot. Enzo picks the model for each task, or you do.</p></li>
 </ul>
+</section>
+
+<section class="sec" id="does">
+<h2>Things you can hand it</h2>
+<dl class="rows">
+<div><dt>Your morning</dt><dd>One brief with your calendar, unread email, what’s due and birthdays. It’s put together without the AI, so it costs nothing and no email can steer it.</dd></div>
+<div><dt>While you’re away</dt><dd>Reminders, jobs that repeat, and a watch on a price, a page or your inbox. A watch wakes the AI only when something changes.</dd></div>
+<div><dt>Research</dt><dd>Ask a big question and get a report with sources. A link to a page Enzo never opened is taken out before you see it.</dd></div>
+<div><dt>Errands on the web</dt><dd>It works in its own browser window: compares, fills in forms, and stops before it buys or sends. Take control yourself, then hand it back.</dd></div>
+<div><dt>Remembering</dt><dd>What it knows about you is also a plain text file. Edit it in any editor, and Enzo goes by your version from the next message on.</dd></div>
+<div><dt>Files</dt><dd>Word documents, PDFs and slides, made from a chat. Don’t like a change to a file? Ask Enzo to undo it and the old version comes back.</dd></div>
+<div><dt>Code</dt><dd>Point it at a project. It finds its way around, shows you a change before making it, and runs your tests.</dd></div>
+</dl>
 </section>
 
 <section class="sec">
@@ -82,11 +95,8 @@
 <div class="term">
 <div class="tabs" role="tablist" aria-label="Terminal output" data-for="term"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Install</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">First run</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Commands</button></div>
 <pre class="wrap" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">Installing Enzo…
-<span class="d">Using uv at /home/you/.local/bin/uv
-Downloading Enzo and checking every file against the SHA-256 this release pins…
-Resolved 101 packages in 21ms
-Prepared 101 packages in 4ms
-Installed 101 packages in 49ms
+<span class="d">Downloading Enzo and checking every file against the SHA-256 this release pins…
+…
 Installed 2 executables: enzo, enzo-server</span>
 
 Enzo is installed. Start it with:  enzo
@@ -114,18 +124,6 @@ enzo stop      <span class="d">stop it, scheduled work included</span></pre>
 </div>
 </div>
 <p class="small">Step by step, with what you should see: <a href="https://github.com/Atishay8192261/Enzo/blob/main/docs/setup.md">the setup guide</a>.</p>
-</section>
-
-<section class="sec" id="built">
-<h2>How it’s built</h2>
-<dl class="rows">
-<div><dt>The agent</dt><dd>Python and FastAPI. It routes between models, runs typed tools, keeps memory and handles approvals. PostgreSQL and vector search come bundled.</dd></div>
-<div><dt>The apps</dt><dd>React in the browser, OpenTUI in the terminal. Both share one TypeScript client.</dd></div>
-<div><dt>The decisions</dt><dd>110 of them are written down, each with its reason. <a href="https://github.com/Atishay8192261/Enzo/tree/v0.4.1/docs/adr">Read the decision records</a>.</dd></div>
-<div><dt>The tests</dt><dd>3,325 server tests in 0.4.1, and web and terminal tests beside them. They run on every change. <a href="https://github.com/Atishay8192261/Enzo/actions/workflows/ci.yml">See the runs</a>.</dd></div>
-<div><dt>What’s still open</dt><dd>10 of the 12 checks in the spec pass on real AI models. The other two are listed with the reason. <a href="https://github.com/Atishay8192261/Enzo/blob/v0.4.1/docs/verification.md">Read the report</a>.</dd></div>
-<div><dt>Who made it</dt><dd><a href="https://www.atie.dev">Atishay Jain</a>, starting on November 17, 2026: the spec, the design and product calls, the reviews, and the tests on a real laptop. AI coding agents did most of the typing. <a href="https://github.com/Atishay8192261/Enzo#how-i-built-this">How that worked</a>.</dd></div>
-</dl>
 </section>
 
 <section class="sec google">

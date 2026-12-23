@@ -167,6 +167,17 @@ test.describe("each preview, clicked through", () => {
   });
 });
 
+test("the page talks about the product, not how it was made", async ({ page }) => {
+  await page.goto("/enzo");
+  const words = await page.evaluate(() => {
+    const meta = [...document.querySelectorAll("meta[content]")].map((m) => m.content);
+    return [document.title, ...meta, document.body.textContent].join(" ");
+  });
+  expect(words).not.toMatch(/\btests? pass|server tests|decision record|pull request|\bPRs?\b|\bCI\b|coding agents|0\.4\.1/);
+  await page.locator(".top nav a", { hasText: "What it does" }).evaluate((a) => a.click());
+  await expect(page.getByRole("heading", { name: "Things you can hand it" })).toBeInViewport();
+});
+
 test("the preview reaches nothing but its own files, and stores nothing", async ({ page, baseURL }) => {
   const { enzo, asked } = await open(page);
   await enzo.getByRole("button", { name: "Send", exact: true }).click();
